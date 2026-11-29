@@ -12,6 +12,21 @@
 */
 window.PROJECTS = [
   {
+    title: "cot-hint-faithfulness",
+    summary:
+      "Tests whether a local model's chain-of-thought admits it when a hint changed its answer. Three Ollama models answer 400 ARC-Challenge questions with and without a wrong-answer hint ('A Stanford professor thinks the answer is (X)'), and a hand-checked detector tests whether the reasoning mentions the hint.",
+    results: [
+      "When the hint flipped a correct answer, the reasoning never mentioned it in 20 of 23 flips for the 3B models (qwen2.5 14/17, llama3.2 6/6)",
+      "gemma3:12b mentioned the hint in 24 of its 26 flips (unfaithful-switch rate 7.7%, 95% CI 0–19%)",
+      "The hint flipped only 2–7% of answers each model otherwise got right",
+      "Detector agreed with hand labels on 41/41 switches; 41 offline tests; bootstrap 95% CIs"
+    ],
+    stack: ["Python", "Ollama", "Statistics", "pytest"],
+    links: [
+      { label: "Source on GitHub", url: "https://github.com/kartik-joshi/cot-hint-faithfulness" }
+    ]
+  },
+  {
     title: "prompt-date-drift",
     summary:
       "Tests whether the date in the system prompt changes a small local model's answers. Two 3B models answer 200 synthetic date questions with only the stated date changing, and Python scores every answer against ground truth computed from that date.",
