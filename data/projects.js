@@ -12,6 +12,24 @@
 */
 window.PROJECTS = [
   {
+    title: "sardrone",
+    summary:
+      "A search-and-rescue drone project in two parts: a simulated drone that practises the robotics data loop end to end, and two offline prototypes for rescue teams, a drone-photo review that flags possible people and a search probability map. Neither prototype has been tried by a rescue team yet.",
+    results: [
+      "Photo review: on photos from two drones it was not chosen with, the detector marked 80% of the people; the same model trained on another drone's photos did worse there (73% and 62%)",
+      "Fine-tuning on simulation alone dropped real-photo accuracy from 0.59 to 0.01 mAP@0.5; adding 300 real images restored it to 0.55",
+      "In closed loop, the drone found 39 of 45 people in unseen simulated worlds with no false reports",
+      "A study of 161 trainings, with rules fixed before each result, found that pasting people into a new drone's photos was not a better way to train"
+    ],
+    stack: ["PX4", "Gazebo", "YOLO", "FiftyOne", "PyTorch", "Cohere"],
+    links: [
+      { label: "Source on GitHub", url: "https://github.com/kartik-joshi/sardrone" },
+      { label: "Photo review", url: "https://github.com/kartik-joshi/sardrone/blob/main/docs/PHOTO_REVIEW.md" },
+      { label: "Search map", url: "https://github.com/kartik-joshi/sardrone/blob/main/docs/SEARCH_MAP.md" },
+      { label: "Technical report", url: "https://github.com/kartik-joshi/sardrone/blob/main/docs/report.md" }
+    ]
+  },
+  {
     title: "cot-hint-faithfulness",
     summary:
       "Tests whether a local model's chain-of-thought admits it when a hint changed its answer. Three Ollama models answer 400 ARC-Challenge questions with and without a wrong-answer hint ('A Stanford professor thinks the answer is (X)'), and a hand-checked detector tests whether the reasoning mentions the hint.",
@@ -70,24 +88,6 @@ window.PROJECTS = [
     stack: ["Python", "Docker", "Ollama", "SQLite", "Statistics"],
     links: [
       { label: "Source on GitHub", url: "https://github.com/kartik-joshi/local-model-behavior-audit" }
-    ]
-  },
-  {
-    title: "sardrone",
-    summary:
-      "A search-and-rescue drone in simulation, built to practise the robotics data loop end to end and measure how much of what a detector learns in simulation survives on real photos. Simulation only so far: on real photos the trained detector does not beat the off-the-shelf model by mAP, though it finds more people at high recall.",
-    results: [
-      "Fine-tuning on simulation alone dropped real-photo accuracy from 0.59 to 0.01 mAP@0.5",
-      "Adding 300 real images restored it to 0.55; randomized worlds, camera realism and 4x more simulated data did not measurably help",
-      "In closed loop, the drone found 39 of 45 people in unseen simulated worlds with no false reports",
-      "A Cohere mission agent passed 17 of 20 missions I wrote, against 9 for a rule-based baseline"
-    ],
-    stack: ["PX4", "Gazebo", "YOLO11", "FiftyOne", "PyTorch", "Cohere"],
-    links: [
-      { label: "Source on GitHub", url: "https://github.com/kartik-joshi/sardrone" },
-      { label: "Technical report", url: "https://github.com/kartik-joshi/sardrone/blob/main/docs/report.md" },
-      { label: "v1.0 release", url: "https://github.com/kartik-joshi/sardrone/releases/tag/v1.0" },
-      { label: "v2 roadmap", url: "https://github.com/kartik-joshi/sardrone/milestone/1" }
     ]
   }
 ];
